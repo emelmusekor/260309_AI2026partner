@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://emelmusekor.github.io/shots/260309_AI2026partner.webp">
 <meta property="og:url" content="https://emelmusekor.github.io/260309_AI2026partner/chapter-9.html">
 <link href="https://cdn.jsdelivr.net" rel="preconnect"/><link crossorigin="" href="https://cdn.jsdelivr.net" rel="preconnect"/><link as="style" crossorigin="" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet"/>
-<link href="styles.css?v=2" rel="stylesheet"/>
+<link href="styles.css?v=3" rel="stylesheet"/>
 <style>
         .mermaid { background: #fdf2e9; padding: 2rem; border-radius: 12px; margin: 2rem 0; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); display: flex; justify-content: center; font-size: 1.1rem; }
         .article-content h2 { margin-top: 3.5rem; color: #2b6590; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem; line-height: 1.4; }
@@ -24,7 +24,7 @@
 <style>
 .mermaid { overflow-x: auto; text-align: center; margin: 2rem 0; clear:both; }
 .mermaid svg { max-width: 100%; height: auto; }
-</style><link href="widgets.css?v=2" rel="stylesheet"/><script defer="True" src="widgets.js"></script>
+</style><link href="widgets.css?v=2" rel="stylesheet"/><script defer="True" src="widgets.js?v=3"></script>
 
 </head>
 <body>
@@ -57,17 +57,17 @@
 
 
 flowchart TD
-    subgraph 20세기 모델 [기존 지식 전달 시대 (결과주의)]
+    subgraph old20 ["기존 지식 전달 시대 (결과주의)"]
     direction TB
-    Q_Old["교사의 질문과 과제 부여"] --&gt;|학생의 블랙박스 (사고 과정 은폐)| A_Old["정제된 최종 결과물 (리포트/시험지) 제출"]
-    A_Old --&gt;|시각적 완성도 및 정답 여부 채점| Eval_Old["학점 A~F 부여 (창작의 주체 확인 불능)"]
+    Q_Old["교사의 질문과 과제 부여"] --&gt;|"학생의 블랙박스 (사고 과정 은폐)"| A_Old["정제된 최종 결과물 (리포트/시험지) 제출"]
+    A_Old --&gt;|"시각적 완성도 및 정답 여부 채점"| Eval_Old["학점 A~F 부여 (창작의 주체 확인 불능)"]
     end
 
-    subgraph 2026년 모델 [AI 시대의 생성 교육 (사고의 궤적 추적)]
+    subgraph new26 ["AI 시대의 생성 교육 (사고의 궤적 추적)"]
     direction TB
     Q_New["교사의 복합적 문제/딜레마 제시"] --&gt; M1["학생의 1차 프롬프트 (초기 가설)"]
     M1 --&gt;|AI 답변| M2["학생의 2차 수정 프롬프트 (논리 교정 및 팩트체크)"]
-    M2 --&gt;|의도적 마찰| M3["학생의 3차 반박 프롬프트 (대립각/반대파 시뮬레이션)"]
+    M2 --&gt;|"의도적 마찰"| M3["학생의 3차 반박 프롬프트 (대립각/반대파 시뮬레이션)"]
     
     M3 --&gt;|최종 답변 도출| Result_New["최종 제출물 (보조 지표)"]
     
@@ -76,7 +76,7 @@ flowchart TD
     Eval_New{교사의 궤적 루브릭 채점 기준}
     Eval_New -.-&gt;|"1. 질문의 깊이와 발전
 2. AI 편향 피드백 수용/거부의 타당성
-3. 정보 교차 검증의 투지| Final_Grade["과정 역량 인증 학점 부여"]
+3. 정보 교차 검증의 투지"| Final_Grade["과정 역량 인증 학점 부여"]
     end
 
     style A_Old fill:#f1f5f9,stroke:#94a3b8
@@ -122,7 +122,7 @@ flowchart TD
 <!-- MASSIVE EXPANSION INJECTED -->
 <div class="interactive-widget dnd-widget" data-id="dnd-9">
 <h4 class="widget-title">🧩 감시와 프라이버시 (Drag &amp; Drop)</h4>
-<p style="margin-bottom:1rem;">아래의 단어 블록을 드래그하여, 문맥상 알맞은 빈칸에 채워 넣으세요.</p>
+<p style="margin-bottom:1rem;">아래의 단어 블록을 누른 뒤 알맞은 빈칸을 누르세요. 끌어다 놓아도 됩니다.</p>
 <div class="dnd-container">
 <div class="draggable" data-value="자유" draggable="true">자유</div>
 <div class="draggable" data-value="감시" draggable="true">감시</div>
@@ -156,9 +156,9 @@ flowchart TD
             성찰과 연대: 2026년을 향한 당신의 생각
         </h3>
 <p style="font-size: 1.15rem; color: #444; margin-bottom: 2rem; line-height: 1.6;">지식의 생산 비용이 0에 수렴하는 이 상황을 15세기 활자 혁명과 비교한다면, 지금 우리에게 가장 시급하게 필요한 새로운 문해력은 무엇입니까?</p>
-<textarea id="reflection-answer-9" placeholder="자신의 생각을 편안하고 솔직하게 기록해보세요..." style="width: 100%; height: 700px; padding: 1.2rem; border-radius: 8px; border: 1px solid #ccc; font-family: inherit; font-size: 1.05rem; margin-bottom: 1.5rem; resize: vertical; box-sizing: border-box; background: #fff;"></textarea>
-<button class="reflection-submit" data-chapter="9" style="background: #1a1a1a; color: white; border: none; padding: 1rem 2rem; border-radius: 8px; font-size: 1.05rem; font-weight: 600; cursor: pointer; transition: background 0.2s;">내 생각 제출하기 (로컬 저장)</button>
-<p id="save-msg-9" style="display: none; color: #22c55e; margin-top: 1rem; font-weight: 500; font-size: 1.05rem;">✓ 기기에 안전하게 저장되었습니다. 향후 서버 연동 시 익명으로 공유될 수 있습니다.</p>
+<textarea id="reflection-answer-9" placeholder="자신의 생각을 편안하고 솔직하게 기록해보세요..." style="width: 100%; height: 260px; padding: 1.2rem; border-radius: 8px; border: 1px solid #ccc; font-family: inherit; font-size: 1.05rem; margin-bottom: 1.5rem; resize: vertical; box-sizing: border-box; background: #fff;"></textarea>
+<button class="reflection-submit" data-chapter="9" style="background: #1a1a1a; color: white; border: none; padding: 1rem 2rem; border-radius: 8px; font-size: 1.05rem; font-weight: 600; cursor: pointer; transition: background 0.2s;">내 생각 저장하기</button>
+<p id="save-msg-9" style="display: none; color: #22c55e; margin-top: 1rem; font-weight: 500; font-size: 1.05rem;">✓ 이 기기에 저장했습니다.</p>
 </div>
 </div>
 </article>

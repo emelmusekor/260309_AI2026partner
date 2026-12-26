@@ -18,6 +18,11 @@ function fireConfetti(container) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+    // 빈칸·블록 누르기
+    const st = document.createElement('style');
+    st.textContent = '.draggable{user-select:none}.draggable.picked{outline:3px solid #1d4ed8;outline-offset:2px}.dropzone{cursor:pointer}';
+    document.head.appendChild(st);
+
     // MCQ Check
     document.querySelectorAll('.mcq-widget').forEach(widget => {
         const options = widget.querySelectorAll('.mcq-option');
@@ -68,10 +73,37 @@ document.addEventListener("DOMContentLoaded", () => {
         const draggables = widget.querySelectorAll('.draggable');
         const dropzones = widget.querySelectorAll('.dropzone');
         let draggedItem = null;
+        let picked = null;
+
+        // 블록 순서가 정답 순서와 같으면 답이 보이므로 한 칸 돌려 놓는다
+        const order = Array.from(draggables, d => d.dataset.value);
+        const targets = Array.from(dropzones, d => d.dataset.target);
+        if (draggables.length > 1 && order.join() === targets.join()) {
+            draggables[0].parentNode.appendChild(draggables[0]);
+        }
+
+        const pick = item => {
+            picked = picked === item ? null : item;
+            draggables.forEach(d => {
+                d.classList.toggle('picked', d === picked);
+                d.setAttribute('aria-pressed', d === picked ? 'true' : 'false');
+            });
+        };
+        const place = (dz, item) => {
+            dz.textContent = item.textContent;
+            dz.dataset.value = item.dataset.value;
+            dz.classList.add('filled');
+        };
         
         draggables.forEach(d => {
             d.setAttribute('tabindex', '0');
             d.setAttribute('aria-grabbed', 'false');
+            d.setAttribute('role', 'button');
+            d.setAttribute('aria-pressed', 'false');
+            d.addEventListener('click', () => pick(d));
+            d.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(d); }
+            });
             d.addEventListener('dragstart', function() { 
                 draggedItem = this; 
                 this.setAttribute('aria-grabbed', 'true');
@@ -82,16 +114,25 @@ document.addEventListener("DOMContentLoaded", () => {
         });
         
         dropzones.forEach(dz => {
+            dz.setAttribute('tabindex', '0');
+            dz.setAttribute('role', 'button');
+            dz.setAttribute('aria-label', '빈칸');
+            const tap = () => {
+                if (!picked) return;
+                place(dz, picked);
+                dz.removeAttribute('aria-label');
+                pick(picked);
+            };
+            dz.addEventListener('click', tap);
+            dz.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(); }
+            });
             dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); });
             dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
             dz.addEventListener('drop', function(e) {
                 e.preventDefault();
                 this.classList.remove('dragover');
-                if(draggedItem) {
-                    this.textContent = draggedItem.textContent;
-                    this.dataset.value = draggedItem.dataset.value;
-                    this.classList.add('filled');
-                }
+                if(draggedItem) place(this, draggedItem);
             });
         });
         
@@ -106,7 +147,7 @@ document.addEventListener("DOMContentLoaded", () => {
             });
             if(!allFilled) {
                 feedback.className = 'feedback-msg error';
-                feedback.innerHTML = '⚠️ 모든 빈칸을 파란색 블록으로 채워주세요.';
+                feedback.innerHTML = '⚠️ 모든 빈칸을 단어 블록으로 채워주세요.';
                 return;
             }
             if(correct) {
@@ -131,20 +172,20 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         btn.addEventListener('click', () => {
-            const val = input.value.trim().replace(/\s+/g, '');
+            const val = input.value.replace(/\s+/g, '').toLowerCase();
             const target = input.dataset.target.split(',');
             if(val === '') {
                 feedback.className = 'feedback-msg error';
                 feedback.innerHTML = '⚠️ 정답을 입력해주세요.';
                 return;
             }
-            if(target.some(t => val.includes(t.replace(/\s+/g, '')))) {
+            if(target.some(t => val.includes(t.replace(/\s+/g, '').toLowerCase()))) {
                 feedback.className = 'feedback-msg success';
                 feedback.innerHTML = '🎯 <strong>정확합니다!</strong> 핵심 개념을 훌륭하게 인지하셨습니다.';
                 fireConfetti(widget);
             } else {
                 feedback.className = 'feedback-msg error';
-                feedback.innerHTML = '❌ 예상되는 핵심 개념어가 아닙니다. 본문의 흐름을 다시 학인해주세요.';
+                feedback.innerHTML = '❌ 예상되는 핵심 개념어가 아닙니다. 본문의 흐름을 다시 확인해주세요.';
             }
         });
     });
@@ -154,16 +195,29 @@ document.addEventListener("DOMContentLoaded", () => {
         const chapterNum = btn.dataset.chapter;
         const textarea = document.getElementById(`reflection-answer-${chapterNum}`);
         
-        // Auto-load cookie if exists
-        const match = document.cookie.match(new RegExp('(^| )reflection_' + chapterNum + '=([^;]+)'));
-        if (match && textarea) {
-            textarea.value = decodeURIComponent(match[2]);
+        // 예전에는 쿠키에 저장했다. 긴 글은 쿠키에 담기지 않아 localStorage 로 옮긴다.
+        const key = 'reflection_' + chapterNum;
+        const match = document.cookie.match(new RegExp('(^| )' + key + '=([^;]+)'));
+        try {
+            let saved = localStorage.getItem(key);
+            if (saved === null && match) {
+                saved = decodeURIComponent(match[2]);
+                localStorage.setItem(key, saved);
+            }
+            if (match && saved !== null) document.cookie = `${key}=; max-age=0; path=/`;
+            if (saved !== null && textarea) textarea.value = saved;
+        } catch (e) {
+            if (match && textarea) textarea.value = decodeURIComponent(match[2]);
         }
 
         btn.addEventListener('click', () => {
             if(!textarea) return;
-            const answer = textarea.value;
-            document.cookie = `reflection_${chapterNum}=${encodeURIComponent(answer)}; max-age=31536000; path=/`;
+            try {
+                localStorage.setItem(key, textarea.value);
+            } catch (e) {
+                alert('저장하지 못했습니다. 글을 따로 복사해 두세요.');
+                return;
+            }
             const msg = document.getElementById(`save-msg-${chapterNum}`);
             if(msg) {
                 msg.style.display = 'block';

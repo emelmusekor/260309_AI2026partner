@@ -392,3 +392,8 @@ body {
 }
 
 .site-title span,.chapter-number{color:#2b6590}
+
+/* 낱말 중간에서 줄이 바뀌지 않게 */
+body{word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,.subtitle,header p{text-wrap:balance}
+@media(max-width:420px){.hero h1,header h1{font-size:1.6rem!important}}
