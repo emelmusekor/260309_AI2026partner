@@ -37,7 +37,7 @@ const BOOK = [
   return BOOK.map(p => `<section class="toc-part"><h2><span>${p[0]}</span> ${p[1]}</h2><ol>${p[2].map(([n,t,s]) => {
    const r = pos[n] || 0, done = r >= .9;
    const state = done ? '<em class="done">읽음</em>' : r > .03 ? `<em>${Math.round(r*100)}%</em>` : '';
-   return `<li><a href="chapter-${n}.html"${n===cur?' aria-current="page"':''}><b>${n===20?'·':n}</b><span><strong>${t}</strong><small>${s}</small></span>${state}</a></li>`;
+   return `<li><a href="chapter-${n}.html"${n===cur?' aria-current="page"':''}><b>${n===20?'':n}</b><span><strong>${t}</strong><small>${s}</small></span>${state}</a></li>`;
   }).join('')}</ol></section>`).join('');
  }
  const toc = document.getElementById('toc');
