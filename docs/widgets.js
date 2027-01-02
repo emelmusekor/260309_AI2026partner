@@ -201,14 +201,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
         btn.addEventListener('click', () => {
             if(!textarea) return;
+            const empty = !textarea.value.trim();
+            let note = empty ? '저장해 둔 글을 지웠습니다.' : '이 기기에 저장했습니다.';
             try {
-                localStorage.setItem(key, textarea.value);
+                if (empty && !localStorage.getItem(key)) note = '생각을 쓴 다음 눌러 주세요.';
+                else localStorage.setItem(key, textarea.value);
             } catch (e) {
                 alert('저장하지 못했습니다. 글을 따로 복사해 두세요.');
                 return;
             }
             const msg = document.getElementById(`save-msg-${chapterNum}`);
             if(msg) {
+                msg.textContent = note;
                 msg.style.display = 'block';
                 setTimeout(() => { msg.style.display = 'none'; }, 3000);
             }
