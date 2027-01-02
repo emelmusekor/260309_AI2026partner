@@ -14,7 +14,7 @@
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
 <link href="styles.css?v=4" rel="stylesheet">
 <link href="widgets.css?v=3" rel="stylesheet">
-<script defer src="widgets.js?v=4"></script>
+<script defer src="widgets.js?v=5"></script>
 <script defer src="book.js?v=1"></script>
 </head>
 <body data-chapter="12" class="book">
@@ -36,12 +36,12 @@
 
 flowchart TD
     subgraph stage1 [1단계: 발견과 융합]
-    P1["환경 문제 데이터 발견 - 교문 앞 심각한 미세먼지 수치"] --&gt;|AI 챗봇 검색 및 팩트체크| P2["다교과 지식 융합 - 과학 원리 + 사회적 건강 불평등"]
+    P1["환경 문제 데이터 발견 - 교문 앞 미세먼지 수치"] --&gt;|AI 챗봇 검색 및 팩트체크| P2["다교과 지식 융합 - 과학 원리 + 사회적 건강 불평등"]
     end
 
     subgraph stage2 [2단계: 피지컬 AI 메이커스]
     P2 --&gt;|AI 코드 생성기 Copilot 활용| P3["아두이노 미세먼지 측정 센서 펌웨어 코딩"]
-    P3 --&gt;|3D 프린터 및 데이터 보드 연결| P4["물리적 디바이스 조립 및 등하교길 데이터 수집망 구축"]
+    P3 --&gt;|3D 프린터 및 데이터 보드 연결| P4["장치를 조립해 등하굣길 데이터 모으기"]
     end
 
     subgraph stage3 [3단계: 가치 창출과 행동]
@@ -63,15 +63,14 @@ flowchart TD
 <p>명령어는 아주 분명하고 당찹니다.<br/> <i>"우리가 조사한 통과 속도 데이터야. 이걸 바탕으로 현행 횡단보도 15초 세팅이 교통약자(노인/아동)의 보행 속도인 0.8m/s 기준에서 얼마나 치명적으로 짧은지 다중 선형 회귀 그래프로 시각화해 줘. 그리고 구청장님께 신호 주기 연장을 촉구하는 설득 읍소문(탄원서)의 뼈대를 국어 교과서의 설득 구조 3단계(서론-본론-결론)에 맞춰 작성해 줘."</i></p>
 <p>AI는 5초 만에 잘 다듬은 그래프와 날카로운 탄원서 초안을 만들어 줍니다. 아이들은 이 초안에 자신들의 간절한 목소리를 직접 담아 고친 뒤 실제 구청 민원 게시판에 보냅니다. 이때 배움은 교과서 진도가 끝나는 날보다, "검토한 뒤 보행 신호를 5초 늘리기로 결재했다"는 현실의 답장을 받는 순간에 마무리됩니다. 이런 답장을 받는다면 아이들에게는 평생 잊지 못할 일이 되겠지요. 기계와 함께 일해서 자기 손으로 세상을 실제로 바꾸어 본 경험이니, 자기 효능감이 가장 크게 자라는 순간이 될 것입니다.</p>
 <div class="interactive-widget mcq-widget" data-id="mcq-12">
-<h4 class="widget-title">생각해 보기: 의도적 마찰의 가치</h4>
-<p style="margin-bottom:1.5rem;">AI 튜터가 아주 매끄럽고 완벽한 답을 1초 만에 내놓을 때, 교사가 택해야 할 올바른 방법은 무엇일까요?</p>
-<div class="mcq-option" data-correct="false">AI 모델의 유료 버전을 구독해 답변 속도를 0.1초로 줄입니다.</div>
-<div class="mcq-option" data-correct="false">학생들이 정답을 그대로 베껴 쓰게 해서 진도를 빨리 나갑니다.</div>
-<div class="mcq-option" data-correct="true">답의 모순을 찾게 하거나 정답 없는 토론을 여는 '의도적 마찰'을 설계합니다.</div>
-<div class="mcq-option" data-correct="false">AI 시스템의 전원을 아예 꺼 버리고 앞으로 평생 쓰지 않습니다.</div>
-<div class="mcq-option" data-correct="false">교사는 끼어들지 않고 학생들만 둔 채 교실 밖으로 나갑니다.</div>
+<h4 class="widget-title">생각해 보기: 횡단보도 프로젝트</h4>
+<p style="margin-bottom:1.5rem;">횡단보도 신호 프로젝트에서 여러 교과의 배움은 어떻게 쓰일까요?</p>
+<div class="mcq-option" data-correct="false">과목마다 따로 과제를 내고 마지막에 점수를 합쳐서 서로 비교합니다.</div>
+<div class="mcq-option" data-correct="false">AI가 조사와 글쓰기를 모두 맡고 학생은 나온 결과만 읽어 봅니다.</div>
+<div class="mcq-option" data-correct="true">여러 교과의 배움을 동네 문제 하나를 푸는 데 함께 사용합니다.</div>
+<div class="mcq-option" data-correct="false">수학 시간을 더 늘리려고 국어와 실과 수업을 한동안 쉽니다.</div>
 <button class="submit-btn" type="button">정답 제출하기</button>
-<div class="feedback-msg" data-error-msg="효율만 좇는 것도, 아예 없애는 것도 답이 아닙니다. 비판하며 생각하는 과정을 이끌어야 합니다." data-success-msg="정답입니다! 마찰(Friction)과 머리 아프게 고민하는 시간이 있어야 진짜 통찰이 생깁니다."></div>
+<div class="feedback-msg" data-error-msg="「초등 고학년: 데이터를 모아 구청장에게 편지 쓰기」 절을 다시 읽어 보세요." data-success-msg="맞았습니다. 글쓰기, 평균과 그래프, 소프트웨어가 문제 하나를 푸는 데 모입니다."></div>
 </div>
 <h2>4. 메이커형 교사의 안내와 통제</h2>
 <p>이렇게 크고 거친 실험 실습이 교실에서 엇나가지 않고 자리 잡으려면, 지식을 배달하던 자리에서 물러난 교사가 프로젝트의 총감독이자 큐레이터로서 세심하게 설계하고 관리해야 합니다.</p>
@@ -86,34 +85,31 @@ flowchart TD
 <h4 class="widget-title">빈칸 채우기</h4>
 <p style="margin-bottom:1rem;">아래의 단어 블록을 누른 뒤 알맞은 빈칸을 누르세요. 끌어다 놓아도 됩니다.</p>
 <div class="dnd-container">
-<div class="draggable" data-value="매끄러움" draggable="true">매끄러움</div>
-<div class="draggable" data-value="마찰" draggable="true">마찰</div>
-<div class="draggable" data-value="성찰" draggable="true">성찰</div>
+<div class="draggable" data-value="센서" draggable="true">센서</div>
+<div class="draggable" data-value="안전" draggable="true">안전</div>
+<div class="draggable" data-value="프롬프트" draggable="true">프롬프트</div>
+<div class="draggable" data-value="교과서" draggable="true">교과서</div>
 </div>
-<p style="font-size:1.15rem; line-height:2.0; margin-top:1.5rem; padding: 1.5rem; background: #fafafa; border:1px solid #e2e8f0; border-radius:8px; color: #334155;">기계가 제공하는 지나친 <span class="dropzone" data-target="매끄러움"></span>은 인간의 사고를 좀먹습니다. 우리는 건강한 <span class="dropzone" data-target="마찰"></span>을 견디며 치열한 자기 <span class="dropzone" data-target="성찰"></span>을 해야 합니다.</p>
+<p style="font-size:1.15rem; line-height:2.0; margin-top:1.5rem; padding: 1.5rem; background: #fafafa; border:1px solid #e2e8f0; border-radius:8px; color: #334155;">동네 문제를 푸는 아이들은 <span class="dropzone" data-target="센서"></span>로 데이터를 모읍니다. 교사는 모터 합선 같은 위험을 막는 <span class="dropzone" data-target="안전"></span> 장치를 챙깁니다. 예술 프로젝트에서 아이들은 <span class="dropzone" data-target="프롬프트"></span>를 거듭 다듬으며 자기 관점을 세웁니다.</p>
 <button class="submit-btn" type="button">정답 제출하기</button>
 <div class="feedback-msg"></div>
 </div>
-<h2>7. 결론: 화면 밖으로 나오는 배움</h2>
-<p>수학 익힘책을 풀고 시험지를 낸 뒤 모범생처럼 가만히 앉아 있기만 하는 아이들은, 세상의 복잡한 문제를 풀 힘을 기르지 못한 채 꺾인 식물처럼 어른이 될 수 있습니다.</p>
-<div class="quote-block">인공지능을 부리는 인간 메이커의 당당함:<br/> 우리가 꿈꾸는 K-12의 2단계 융합 교육은 태블릿 화면 속 매끄러운 글을 복사해 보고서를 내는 사무직 놀이가 아닙니다. 두 손에 모터 오일과 납땜 자국을 묻힌 채, 세상의 부조리를 만나면 망설이지 않고 주머니에서 AI라는 든든한 용병을 꺼내, 흙먼지 날리는 거친 세상의 어려운 문제를 하나씩 깨 나가는 아주 당당하고 겁 없는 메이커 지휘관을 길러 내는 것입니다. 데이터가 융합되어 현실에 쓰이면, 학교는 수용소를 벗어나 세상을 지휘하는 진짜 베이스캠프가 될 것입니다.</div>
-<!-- MASSIVE EXPANSION INJECTED -->
-<h2>8. 연결된 시대의 고립</h2>
+<h2>7. 연결된 시대의 고립</h2>
 <p>스마트 글라스를 끼고 AI 개인 튜터와만 속삭이며 빠져 있는 아이들의 조용함은 몰입처럼 보여도 실은 단절입니다. 다른 사람과 부대끼며 의견을 다투고 서로의 차이를 꿰매 가는 투박한 사회화가 완전히 빠진, 아주 위험한 평화이지요.</p>
-<h2>9. 난도 높은 협동 학습</h2>
-<p>그래서 2026년의 교실은 아날로그로 부딪치는 시간을 의무적으로 늘려야 합니다. AI 접속을 끊고 둥글게 둘러앉힌 뒤 정답이 없는 어려운 문제를 주어, 감정과 논리가 거칠게 부딪치면서 함께하는 법을 배우는 토론장을 만드는 것입니다.</p>
-<!-- MASSIVE VOLUME BOOST -->
+<p>초개인화 시스템은 아이가 남의 눈치를 보지 않고 자기 학습 속도를 낼 수 있다는 장점이 있습니다. 하지만 모두가 각자의 완벽한 우주에 갇히는 현상도 낳을 수 있습니다. 자기 수준에 딱 맞는 설명만 듣고 자란 아이는, 현실에서 배우는 속도가 자기와 다르거나 의견이 크게 맞서는 사람을 만나면 몹시 당황해 소통을 거부할 수 있으니까요. 이것은 민주주의의 바탕인 집단 지성이 크게 무너질 수 있다는 신호입니다.</p>
+<h2>8. 무임승차가 어려운 협업</h2>
+<p>그래서 교실에서는 얼굴을 맞대고 부딪치는 시간을 일부러 늘려야 합니다. AI 접속을 끊고 둥글게 둘러앉힌 뒤, 생각이 서로 다른 아이들을 한 모둠으로 묶어 정답 없는 큰 과제를 주는 것입니다. 이런 토론에서는 기계의 매끄러운 정답이 별로 쓸모가 없습니다. 서로의 주장을 반박하느라 얼굴이 붉어지기도 하고 그러다 양보도 해 보면서, 아이들은 남과 타협하는 법을 몸으로 익힙니다.</p>
 <div class="interactive-widget sa-widget" data-id="sa-12">
 <h4 class="widget-title">낱말 떠올리기</h4>
-<p style="margin-bottom: 1rem;">주어진 정보를 그대로 받아들이지 않고 전제와 근거가 타당한지 계속 확인하고 묻는 사고방식은 무엇일까요? (ㅇㅇ적 사고)</p>
-<input class="short-answer-input" data-target="비판,비판적,비판적 사고,비판적사고" placeholder="예: 비판적 사고" type="text"/>
+<p style="margin-bottom: 1rem;">과목마다 서로 끊어져 있던 학교의 모습을, 독립된 저장고를 뜻하는 어떤 말에 빗대었을까요?</p>
+<input class="short-answer-input" data-target="사일로,Silo" placeholder="답을 적어 보세요" autocomplete="off" type="text"/>
 <button class="submit-btn" type="button">정답 제출하기</button>
 <div class="feedback-msg"></div>
 </div>
-<h2>10. 집단 지성의 붕괴와 극단적 고립주의</h2>
-<p>초개인화 시스템은 아이가 남의 눈치를 보지 않고 자기 학습 속도를 낼 수 있다는 장점이 있습니다. 하지만 모두가 각자의 완벽한 우주에 갇히는 현상도 낳을 수 있습니다. 자기 수준에 딱 맞는 설명만 듣고 자란 아이는, 현실에서 배우는 속도가 자기와 다르거나 의견이 크게 맞서는 사람을 만나면 몹시 당황해 소통을 거부할 수 있으니까요. 이것은 민주주의의 바탕인 집단 지성이 크게 무너질 수 있다는 신호입니다.</p>
-<h2>11. 무임승차가 어려운 협업</h2>
-<p>교실은 의무적으로 얼굴을 맞대고 부딪치는 곳이 되어야 합니다. AI 접속을 모두 막고, 성향이 아주 다른 아이들을 한 모둠으로 묶어 정답 없는 큰 과제를 주어야 합니다. 이런 난상 토론에서는 기계의 매끄러운 정답이 쓸모가 없습니다. 서로의 주장을 찢고 물어뜯으며 얼굴이 붉어지는 거친 상호작용을 겪어야, 아이들은 남과 타협하는 가장 아날로그적인 인간의 조건을 몸으로 익힙니다.</p>
+<h2>9. 결론: 화면 밖으로 나오는 배움</h2>
+<p>수학 익힘책을 풀고 시험지를 낸 뒤 모범생처럼 가만히 앉아 있기만 하는 아이들은, 세상의 복잡한 문제를 풀 힘을 기르지 못한 채 꺾인 식물처럼 어른이 될 수 있습니다.</p>
+<div class="quote-block">인공지능을 부리는 인간 메이커의 당당함:<br/> 우리가 꿈꾸는 K-12의 2단계 융합 교육은 태블릿 화면 속 매끄러운 글을 복사해 보고서를 내는 사무직 놀이가 아닙니다. 두 손에 모터 오일과 납땜 자국을 묻힌 채, 세상의 부조리를 만나면 망설이지 않고 주머니에서 AI라는 든든한 용병을 꺼내, 흙먼지 날리는 거친 세상의 어려운 문제를 하나씩 깨 나가는 아주 당당하고 겁 없는 메이커 지휘관을 길러 내는 것입니다. 데이터가 융합되어 현실에 쓰이면, 학교는 세상의 문제를 푸는 진짜 베이스캠프가 될 것입니다.</div>
+<div class="glossary-section"><h3>용어 해설</h3><ul><li><strong>사일로(Silo)</strong>: 곡물 따위를 따로 저장하는 창고에서 온 말로, 서로 정보를 나누지 않고 끊어져 있는 조직이나 영역을 가리킵니다.</li><li><strong>피지컬 AI(Physical AI)</strong>: 로봇이나 센서 장치처럼 현실 공간에서 감지하고 움직이는 인공지능입니다.</li><li><strong>메이커 교육(Maker Education)</strong>: 학생이 직접 만들고 고치면서 문제를 해결하는 가운데 배우는 교육입니다.</li></ul></div>
 <div class="reflection-section">
 <h3>
             내 생각 쓰기

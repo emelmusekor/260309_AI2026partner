@@ -14,7 +14,7 @@
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
 <link href="styles.css?v=4" rel="stylesheet">
 <link href="widgets.css?v=3" rel="stylesheet">
-<script defer src="widgets.js?v=4"></script>
+<script defer src="widgets.js?v=5"></script>
 <script defer src="book.js?v=1"></script>
 </head>
 <body data-chapter="8" class="book">
@@ -37,21 +37,21 @@
 
 flowchart LR
     subgraph past [과거: 행정 업무에 지친 교사]
-    T1["교사의 제한된 시간 에너지 - 100%"]
-    T1 --&gt;|행정 잡무, 생기부 타이핑, 공문 처리| C1["비본질적 업무 - 70%"]
-    T1 --&gt;|단순 지식 전달 수업| C2["수업 진행 - 25%"]
-    T1 --&gt;|상담 및 정서 교감| C3["인간적 돌봄 - 5% / 번아웃"]
+    T1["교사의 시간과 힘"]
+    T1 --&gt;|행정 잡무, 생기부 타이핑, 공문 처리| C1["행정 업무가 가장 많은 시간을 차지함"]
+    T1 --&gt;|단순 지식 전달 수업| C2["수업"]
+    T1 --&gt;|상담 및 정서 교감| C3["학생을 살필 시간이 거의 없음"]
     end
 
-    subgraph future [앞으로: AI를 도입해 되찾은 교사의 시간]
-    T2["교사의 새로 나눈 시간과 에너지 - 100%"]
+    subgraph future [앞으로: AI에게 행정을 맡긴 교사]
+    T2["교사의 시간과 힘"]
     AI_Agent["AI 교무비서 - 행정 자동화"]
 
-    T2 --&gt;|"AI 비서에게 프롬프트 지시 및 검수 - 10%"| AI_Agent
-    AI_Agent --&gt;|생기부 초안, 가정통신문, 공문 즉시 완성| Result1["비본질적 업무 해결"]
+    T2 --&gt;|"일을 맡기고 결과를 확인"| AI_Agent
+    AI_Agent --&gt;|생기부, 가정통신문, 공문 초안| Result1["행정 업무가 줄어듦"]
 
-    T2 --&gt;|질 높은 수업 디자인 - 40%| Result2["맞춤형 수업 기획"]
-    T2 --&gt;|"개별 심리 상담, 신체적 교감, 갈등 중재 - 50%"| Result3["되살아난 인간적 돌봄"]
+    T2 --&gt;|수업 준비| Result2["맞춤형 수업 기획"]
+    T2 --&gt;|"상담, 눈 맞춤, 갈등 중재"| Result3["학생을 살필 시간이 늘어남"]
     end
 
     style C3 fill:#fee2e2,stroke:#ef4444
@@ -61,25 +61,28 @@ flowchart LR
 
 </pre>
 </div>
+<div class="interactive-widget dnd-widget" data-id="dnd-8">
+<h4 class="widget-title">빈칸 채우기</h4>
+<p style="margin-bottom:1rem;">아래의 단어 블록을 누른 뒤 알맞은 빈칸을 누르세요. 끌어다 놓아도 됩니다.</p>
+<div class="dnd-container">
+<div class="draggable" data-value="행정" draggable="true">행정</div>
+<div class="draggable" data-value="시간" draggable="true">시간</div>
+<div class="draggable" data-value="관계" draggable="true">관계</div>
+<div class="draggable" data-value="성적" draggable="true">성적</div>
+</div>
+<p style="font-size:1.15rem; line-height:2.0; margin-top:1.5rem; padding: 1.5rem; background: #fafafa; border:1px solid #e2e8f0; border-radius:8px; color: #334155;">AI가 가장 먼저 할 일은 교사의 <span class="dropzone" data-target="행정"></span> 업무를 자동화하는 것입니다. 그렇게 해서 교사에게 여유 있는 <span class="dropzone" data-target="시간"></span>이 생기면, 지금 약해진 학생과의 <span class="dropzone" data-target="관계"></span>를 살필 수 있습니다.</p>
+<button class="submit-btn" type="button">정답 제출하기</button>
+<div class="feedback-msg"></div>
+</div>
 <h2>3. AI 교무비서를 쓰는 장면</h2>
 <p>그럼 AI는 교사의 하루를 얼마나 바꿀 수 있을까요? 다음과 같은 일상 업무를 훨씬 빠르게 도울 수 있습니다.</p>
 <ul>
 <li>학생부 종합 의견 초안 만들기: 교사는 퇴근길 차 안에서 스마트폰 마이크를 켜고 편하게 말합니다. <i>"3번 민수, 오늘 수학 시간에 앞자리에 앉아 질문을 3번이나 했음. 도화지 자르기 활동에서 협동심 보임. 5번 지연이, 친구와 다퉜지만 먼저 사과하는 모습이 인상적."</i> 이렇게 정리되지 않은 음성 기록이 AI에 계속 쌓입니다. 학기 말에 AI는 몇 달 치 기록을 모아 교육청 가이드라인에 맞게 문장을 다듬은 A4 2장 분량의 학생 생활기록부 종합 의견 초안을 10초 만에 만들어 줄 수 있습니다. 교사는 초안을 읽고 사실과 다르거나 윤리적으로 문제가 되는 부분이 없는지 확인해서 결정합니다.</li>
 <li>맞춤형 가정통신문과 루브릭(평가 기준표) 만들기: "다음 주에 있을 경주 수학여행 가정통신문 초안을 작성해 줘. 학부모님들이 안심할 수 있도록 안전 조치 3가지를 강조하는 따뜻한 말투로 써 줘." 이 한 줄이면 초안이 나옵니다. 1주일 내내 골치 아프던 수업 평가 기준표도 단원의 목표를 입력하면 상/중/하 수준별 표로 만들어 줍니다.</li>
 </ul>
-<div class="interactive-widget mcq-widget" data-id="mcq-8">
-<h4 class="widget-title">생각해 보기: 마음을 돌보는 교사</h4>
-<p style="margin-bottom:1.5rem;">AI 튜터가 보급된 뒤에 교사의 핵심 역할로 알맞은 것은 무엇일까요?</p>
-<div class="mcq-option" data-correct="false">수식과 영단어를 정확히 칠판에 쓰고 외웠는지 확인하는 지식 전달자</div>
-<div class="mcq-option" data-correct="false">AI 시스템의 코드를 직접 고치고 데이터를 관리하는 데이터 엔지니어</div>
-<div class="mcq-option" data-correct="true">학생의 정서적 어려움을 살피고 동기를 북돋우는 심리적 스캐폴더(Scaffolder)</div>
-<div class="mcq-option" data-correct="false">기계가 내린 평가 결과를 그대로 학부모에게 전달하는 메신저</div>
-<div class="mcq-option" data-correct="false">교실의 모든 결정권을 AI에게 넘기고 옆에서 지켜보는 구경꾼</div>
-<button class="submit-btn" type="button">정답 제출하기</button>
-<div class="feedback-msg" data-error-msg="다시 생각해 보세요. 기계가 대신하기 어려운 교사의 역할을 떠올려 보세요." data-success-msg="맞습니다! 온기를 나누고 용기를 주는 것이 교사의 본질입니다."></div>
-</div>
 <h2>4. 남은 시간을 학생과의 관계에 쓰기</h2>
 <p>AI가 행정 업무를 대신해 주면 교사에게 전에는 없던 여유 시간이 생길 수 있습니다. 야근을 해도 모자라던 시간을 교사가 스스로 정해서 쓸 수 있게 되는 것입니다. 그럼 기계가 벌어 준 이 시간을 어떻게 사람 사이의 따뜻한 관계로 바꿀 수 있을까요? 여기에서 AI교육 2026의 두 번째 생각이 시작됩니다.</p>
+<div class="highlight-box"><p style="margin:0;"><strong>사람을 돌보는 자리로 돌아가기</strong>: 이제 교사는 분필을 내려놓고, 비효율적이고 아날로그적인 감정의 문제 속으로 들어가야 합니다. 따돌림을 당해 화장실에 숨어 있는 아이의 어깨를 토닥이고, 부모의 이혼으로 세상을 미워하게 된 아이의 눈길을 말없이 받아 주는 돌봄 말입니다. 교사는 뜨거운 땀을 흘리며 마음을 치유해 주는 사람이 되어야 합니다.</p></div>
 <h2>5. 책상에서 교실 가운데로</h2>
 <p>행정에 치여 교단 앞 모니터 뒤에 웅크려 있던 교사는 이제 학생들의 책상 사이로 걸어 들어갈 수 있습니다. 칠판 앞에서 지식을 전달하는 사람에서 학생 옆에 서서 함께 호흡하는 안내자로 위치가 바뀌는 것이지요.</p>
 <p>AI 튜터가 학생의 태블릿에 로그 함수 그래프를 그려 주며 기초 개념을 여러 번 설명하는 동안, 교사는 기계가 보지 못하는 사람의 일을 살핍니다.</p>
@@ -88,43 +91,35 @@ flowchart LR
 <h2>6. 사람 사이의 연결</h2>
 <p>시간을 얻은 교사는 교실의 분위기와 아이들의 마음이 오가는 흐름을 이끄는 오케스트라의 지휘자가 될 수 있습니다. 소외된 아이가 리더십 있는 아이들의 무리에 자연스럽게 어울리도록 모둠을 세심하게 짜는 일, 부모의 이혼으로 갑자기 말이 줄어든 아이와 방과 후에 1대1로 깊이 상담하는 일이 있습니다. 때로는 "AI가 작성한 과제를 내 이름으로 내는 것이 왜 표절인가?"처럼 정답이 없는 도덕적 딜레마를 던져 아이들이 얼굴을 붉히며 찬반 토론을 하게 하는 일도 있지요.</p>
 <p>이런 거친 마찰과 끈끈한 관계, 윤리적 책임은 기계의 매끄러운 코드 안에서는 생기기 어렵습니다. 효율로는 설명하기 어렵지만 아름다운 이런 사람다움을 기르는 교육이 다시 살아날 수 있는 것은, AI가 잡무를 덜어 주기 때문이겠지요.</p>
-<div class="interactive-widget dnd-widget" data-id="dnd-8">
-<h4 class="widget-title">빈칸 채우기</h4>
-<p style="margin-bottom:1rem;">아래의 단어 블록을 누른 뒤 알맞은 빈칸을 누르세요. 끌어다 놓아도 됩니다.</p>
-<div class="dnd-container">
-<div class="draggable" data-value="지식" draggable="true">지식</div>
-<div class="draggable" data-value="스캐폴딩" draggable="true">스캐폴딩</div>
-<div class="draggable" data-value="온기" draggable="true">온기</div>
+<div class="interactive-widget mcq-widget" data-id="mcq-8">
+<h4 class="widget-title">생각해 보기: 마음을 돌보는 교사</h4>
+<p style="margin-bottom:1.5rem;">AI 튜터가 보급된 뒤에 교사의 핵심 역할로 알맞은 것은 무엇일까요?</p>
+<div class="mcq-option" data-correct="false">수식과 영단어를 칠판에 쓰고 외웠는지 확인하는 지식 전달자</div>
+<div class="mcq-option" data-correct="false">AI 시스템의 코드를 직접 고치고 데이터를 관리하는 기술자</div>
+<div class="mcq-option" data-correct="true">학생의 마음 상태를 살피고 배우려는 뜻을 북돋우는 안내자</div>
+<div class="mcq-option" data-correct="false">기계가 내린 평가 결과를 그대로 학부모에게 전하는 전달자</div>
+<button class="submit-btn" type="button">정답 제출하기</button>
+<div class="feedback-msg" data-error-msg="「사람 사이의 연결」 절을 다시 읽어 보세요." data-success-msg="맞았습니다. 마음을 살피고 관계를 만드는 일은 기계가 하기 어렵습니다."></div>
 </div>
-<p style="font-size:1.15rem; line-height:2.0; margin-top:1.5rem; padding: 1.5rem; background: #fafafa; border:1px solid #e2e8f0; border-radius:8px; color: #334155;">단순한 <span class="dropzone" data-target="지식"></span> 주입에 머물지 말고, 교사는 비고츠키의 이론에서 나온 <span class="dropzone" data-target="스캐폴딩"></span>처럼 아이가 넘어지지 않도록 단단한 인간적 <span class="dropzone" data-target="온기"></span>를 주어야 합니다.</p>
+<h2>7. 행정이 줄어든 시대의 멘토</h2>
+<p>교사가 서류에 매이지 않게 되면 교무실의 공간 구조까지 완전히 새로 생각해야 합니다. 남는 시간은 학생을 한 명씩 면담하고 마음의 빈자리를 채워 주는 데 써야 합니다. 성적만 묻지 말고 "오늘 아침 기분은 어땠니?", "요즘 네가 가장 두려워하는 것은 무엇이니?"처럼 기계가 계산해 낼 수 없는 삶의 질문을 던져야 합니다. 교사의 목소리 억양, 눈빛, 침묵의 길이는 불안한 아이를 다독이는 가장 강력한 신호일 테니까요.</p>
+<p>이것은 근대 계몽주의 시대의 가르치는 사람에 머물지 않고, 고대 그리스 폴리스의 수사학자들처럼 세상을 해석하고 삶의 태도를 전해 주는 전인적 멘토로 돌아가는 일이라고 할 수 있습니다. 기술이 발전할수록 교육은 사람이 사람을 사람답게 기르는 가장 오래된 본질로 나아가야 합니다.</p>
+<h2>8. 시간의 질</h2>
+<p>행정 자동화로 생긴 시간을 헛되게 보낸다면 기술도 교육도 실패한 셈입니다. 교사는 이 시간을 아이들과 함께하는 오프라인 프로젝트, 현장 체험, 끝없는 토론을 기획하는 데 써야 합니다. 인공지능이 1초 만에 푸는 문제를 아이들은 10시간 동안 다투고 울면서 함께 풀어 보게 해야 합니다.</p>
+<p>가장 효율적인 기반 위에서 일부러 가장 비효율적인 만남을 고집하는 것, 교실이라는 좁은 방주에서 아이들의 인간성을 지키는 방법은 아마 이것일 겁니다.</p>
+<div class="interactive-widget sa-widget" data-id="sa-8">
+<h4 class="widget-title">낱말 떠올리기</h4>
+<p style="margin-bottom: 1rem;">성적만 묻지 않고 삶의 질문을 던지며, 세상을 해석하고 삶의 태도를 전해 주는 교사를 이 장에서는 어떤 말로 표현했을까요?</p>
+<input class="short-answer-input" data-target="멘토,전인적 멘토,Mentor" placeholder="답을 적어 보세요" autocomplete="off" type="text"/>
 <button class="submit-btn" type="button">정답 제출하기</button>
 <div class="feedback-msg"></div>
 </div>
-<h2>7. 결론: 기계의 효율을 발판으로 사람에게</h2>
+<h2>9. 결론: 기계의 효율을 발판으로 사람에게</h2>
 <p>생성형 AI가 교실에 들어오면 교사가 일자리를 잃거나 로봇이 사람을 가르치는 디스토피아가 올 것이라고 걱정하는 교육학자와 언론이 많습니다. 하지만 2026년 이후의 교실은 오히려 반대로, 예전보다 교사의 땀과 체온이 더 짙게 느껴지는 사람 중심의 공간이 될 수도 있습니다.</p>
 <p>그래서 기계를 경계하는 데서 멈추지 말고 기계의 효율을 적극적으로 활용해야 합니다. 기계가 할 수 있는 잡다한 행정 업무와 단순 지식의 반복 전달은 아쉬워하지 말고 AI에게 맡기면 됩니다.</p>
 <div class="highlight-box"><p style="margin:0;"><strong>사람만 할 수 있는 일에 집중하기</strong>: 기계가 벌어 준 귀한 시간을 모아 우리는 다시 아이들의 눈을 들여다볼 수 있어야 합니다. 칠판 앞에서 목청을 높이는 대신 아이 책상 옆에 가만히 쪼그려 앉을 여유가 생기면 좋겠습니다. 그때 "정답이 틀려도 괜찮아. 선생님은 네가 어제보다 한 번 더 풀려고 고민한 흔적, 이 지우개 가루가 세상에서 제일 멋지다고 생각해"라고, 기계는 하기 어려운 사랑의 말을 건넬 수 있겠지요. 그렇게 되면 AI는 사람을 지배하는 파괴자로 남지 않고, 교육의 본질을 되찾도록 도와준 튼튼한 징검다리가 될 수 있을 겁니다. 교사의 진짜 역할은 기계가 하지 못하는 곳에서 시작됩니다.</p></div>
-<!-- MASSIVE EXPANSION INJECTED -->
-<h2>8. 행정 일에 빼앗긴 교사의 시간</h2>
-<p>20세기 후반부터 2020년대까지의 교무수첩을 보면 교육자의 기록이라기보다 행정 사무원의 눈물겨운 잡무 일지에 가까운 경우가 많았습니다. 근무 시간 가운데 아이들과 눈을 맞추며 생각을 나누는 시간은 일부에 지나지 않았고, 대부분은 교육청에 보낼 비슷비슷한 공문 작성, NEIS 생기부 입력, 엑셀과의 씨름이었지요.</p>
-<h2>9. 자율 행정 에이전트와 생긴 여유</h2>
-<p>2026년에는 자율 AI가 이런 타이핑 일을 크게 덜어 줄 수 있게 되었습니다. 그렇게 생긴 시간을 어디에 써야 할까요?</p>
-<div class="highlight-box"><p style="margin:0;"><strong>사람을 돌보는 자리로 돌아가기</strong>: 이제 교사는 분필을 내려놓고, 비효율적이고 아날로그적인 감정의 문제 속으로 들어가야 합니다. 따돌림을 당해 화장실에 숨어 있는 아이의 어깨를 토닥이고, 부모의 이혼으로 세상을 미워하게 된 아이의 눈길을 말없이 받아 주는 돌봄 말입니다. 교사는 뜨거운 땀을 흘리며 마음을 치유해 주는 사람이 되어야 합니다.</p></div>
-<!-- MASSIVE VOLUME BOOST -->
-<div class="interactive-widget sa-widget" data-id="sa-8">
-<h4 class="widget-title">낱말 떠올리기</h4>
-<p style="margin-bottom: 1rem;">러시아의 심리학자로, 교사나 또래의 도움을 받아 학습자가 더 높은 수준에 도달한다는 근접발달영역을 제시한 학자는 누구일까요? 이 생각은 뒤에 발판(스캐폴딩) 개념으로 이어졌습니다.</p>
-<input class="short-answer-input" data-target="비고츠키,레프 비고츠키" placeholder="예: 비고츠키" type="text"/>
-<button class="submit-btn" type="button">정답 제출하기</button>
-<div class="feedback-msg"></div>
-</div>
-<h2>10. 행정이 줄어든 시대의 멘토</h2>
-<p>교사가 서류에 매이지 않게 되면 교무실의 공간 구조까지 완전히 새로 생각해야 합니다. 남는 시간은 학생을 한 명씩 면담하고 마음의 빈자리를 채워 주는 데 써야 합니다. 성적만 묻지 말고 "오늘 아침 기분은 어땠니?", "요즘 네가 가장 두려워하는 것은 무엇이니?"처럼 기계가 계산해 낼 수 없는 삶의 질문을 던져야 합니다. 교사의 목소리 억양, 눈빛, 침묵의 길이는 불안한 아이를 다독이는 가장 강력한 신호일 테니까요.</p>
-<p>이것은 근대 계몽주의 시대의 가르치는 사람에 머물지 않고, 고대 그리스 폴리스의 수사학자들처럼 세상을 해석하고 삶의 태도를 전해 주는 전인적 멘토로 돌아가는 일이라고 할 수 있습니다. 기술이 발전할수록 교육은 사람이 사람을 사람답게 기르는 가장 오래된 본질로 나아가야 합니다.</p>
-<h2>11. 시간의 질</h2>
-<p>행정 자동화로 생긴 시간을 헛되게 보낸다면 기술도 교육도 실패한 셈입니다. 교사는 이 시간을 아이들과 함께하는 오프라인 프로젝트, 현장 체험, 끝없는 토론을 기획하는 데 써야 합니다. 인공지능이 1초 만에 푸는 문제를 아이들은 10시간 동안 다투고 울면서 함께 풀어 보게 해야 합니다.</p>
-<p>가장 효율적인 기반 위에서 일부러 가장 비효율적인 만남을 고집하는 것, 교실이라는 좁은 방주에서 아이들의 인간성을 지키는 방법은 아마 이것일 겁니다.</p>
-<div class="glossary-section"><h3>용어 해설</h3><ul><li><strong>레프 비고츠키(Lev Vygotsky)</strong>: 사회문화이론을 세운 구소련의 심리학자로, 근접발달영역 개념을 제시했습니다. 스캐폴딩(비계 설정)은 이 생각을 이어받아 뒤에 나온 개념입니다. <a href="https://en.wikipedia.org/wiki/Lev_Vygotsky" target="_blank">[위키백과]</a></li></ul></div><div class="reflection-section">
+<div class="glossary-section"><h3>용어 해설</h3><ul><li><strong>루브릭(Rubric)</strong>: 평가할 때 살펴볼 기준과 수준별 설명을 표로 정리한 채점 기준입니다.</li><li><strong>거대 언어 모델(Large Language Model)</strong>: 아주 많은 글을 학습해 다음에 올 말을 예측하는 방식으로 글을 만들어 내는 인공지능 모델입니다.</li><li><strong>에이전트(Agent)</strong>: 맡은 목표에 맞춰 여러 단계의 작업을 스스로 이어서 처리하는 AI 프로그램입니다.</li></ul></div>
+<div class="reflection-section">
 <h3>
             내 생각 쓰기
         </h3>

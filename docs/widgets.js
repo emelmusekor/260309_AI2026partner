@@ -4,8 +4,9 @@
 document.addEventListener("DOMContentLoaded", () => {
     // 빈칸·블록 누르기
     const st = document.createElement('style');
-    st.textContent = '.draggable{user-select:none}.draggable.picked{outline:3px solid #1d4ed8;outline-offset:2px}.dropzone{cursor:pointer}';
+    st.textContent = '.draggable{user-select:none}.draggable.picked{outline:3px solid #1d4ed8;outline-offset:2px}.dropzone{cursor:pointer}.dropzone.wrong{outline:2px solid #dc2626;outline-offset:1px;background:#fef2f2}';
     document.head.appendChild(st);
+    document.querySelectorAll('.feedback-msg').forEach(f => f.setAttribute('role', 'status'));
 
     // MCQ Check
     document.querySelectorAll('.mcq-widget').forEach(widget => {
@@ -76,6 +77,7 @@ document.addEventListener("DOMContentLoaded", () => {
             dz.textContent = item.textContent;
             dz.dataset.value = item.dataset.value;
             dz.classList.add('filled');
+            dz.classList.remove('wrong');
         };
         
         draggables.forEach(d => {
@@ -128,6 +130,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 if(!dz.dataset.value) allFilled = false;
                 if(dz.dataset.value !== dz.dataset.target) correct = false;
             });
+            dropzones.forEach(dz => dz.classList.toggle('wrong', allFilled && dz.dataset.value !== dz.dataset.target));
             if(!allFilled) {
                 feedback.className = 'feedback-msg error';
                 feedback.innerHTML = '모든 빈칸을 단어 블록으로 채워주세요.';
@@ -138,7 +141,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 feedback.innerHTML = '<strong>맞았습니다.</strong>';
             } else {
                 feedback.className = 'feedback-msg error';
-                feedback.innerHTML = '위치가 틀린 낱말이 있습니다. 다시 놓아 보세요.';
+                feedback.innerHTML = '빨간 테두리가 있는 빈칸의 낱말을 바꿔 보세요.';
             }
         });
     });
@@ -148,6 +151,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const btn = widget.querySelector('.submit-btn');
         const input = widget.querySelector('input');
         const feedback = widget.querySelector('.feedback-msg');
+        let wrong = 0;
         
         input.addEventListener('keypress', function (e) {
             if (e.key === 'Enter') btn.click();
@@ -155,7 +159,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         btn.addEventListener('click', () => {
             const val = input.value.replace(/\s+/g, '').toLowerCase();
-            const target = input.dataset.target.split(',');
+            const target = input.dataset.target.split(',').map(t => t.trim());
             if(val === '') {
                 feedback.className = 'feedback-msg error';
                 feedback.innerHTML = '정답을 입력해주세요.';
@@ -166,7 +170,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 feedback.innerHTML = '<strong>맞았습니다.</strong>';
             } else {
                 feedback.className = 'feedback-msg error';
-                feedback.innerHTML = '본문에 나온 낱말이 아닙니다. 본문을 다시 확인해 보세요.';
+                const word = target[0];
+                wrong += 1;
+                feedback.textContent = wrong === 1
+                    ? `첫 글자가 '${word[0]}'인 ${word.replace(/\s+/g, '').length}글자 낱말입니다.`
+                    : `답은 '${word}'입니다. 본문에서 이 낱말을 설명한 곳을 다시 읽어 보세요.`;
             }
         });
     });
