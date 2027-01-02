@@ -1,21 +1,5 @@
 
-// -------------------------------------------------------------
-// Interactive Widget and Reflection Logic
-// Extracted & Refactored during Phase 5 Frontend Optimization Loop
-// -------------------------------------------------------------
-
-// Confetti Effect
-function fireConfetti(container) {
-    for(let i = 0; i < 30; i++) {
-        const confetti = document.createElement('div');
-        confetti.className = 'confetti';
-        confetti.style.left = Math.random() * 100 + '%';
-        confetti.style.animationDelay = Math.random() * 0.2 + 's';
-        confetti.style.backgroundColor = ['#ef4444', '#3b82f6', '#10b981', '#f59e0b', '#8b5cf6'][Math.floor(Math.random() * 5)];
-        container.appendChild(confetti);
-        setTimeout(() => confetti.remove(), 1000);
-    }
-}
+// 본문 속 문제와 생각 저장
 
 document.addEventListener("DOMContentLoaded", () => {
     // 빈칸·블록 누르기
@@ -54,16 +38,15 @@ document.addEventListener("DOMContentLoaded", () => {
             const selected = widget.querySelector('.mcq-option.selected');
             if(!selected) {
                 feedback.className = 'feedback-msg error';
-                feedback.innerHTML = '⚠️ 보기를 하나 선택해주세요.';
+                feedback.innerHTML = '보기를 하나 선택해주세요.';
                 return;
             }
             if(selected.dataset.correct === 'true') {
                 feedback.className = 'feedback-msg success';
-                feedback.innerHTML = feedback.dataset.successMsg || '🎯 <strong>정답입니다!</strong>';
-                fireConfetti(widget);
+                feedback.innerHTML = feedback.dataset.successMsg || '<strong>맞았습니다.</strong>';
             } else {
                 feedback.className = 'feedback-msg error';
-                feedback.innerHTML = feedback.dataset.errorMsg || '❌ <strong>아쉽습니다. 다시 시도해 보세요.</strong>';
+                feedback.innerHTML = feedback.dataset.errorMsg || '<strong>틀렸습니다. 다시 골라 보세요.</strong>';
             }
         });
     });
@@ -147,16 +130,15 @@ document.addEventListener("DOMContentLoaded", () => {
             });
             if(!allFilled) {
                 feedback.className = 'feedback-msg error';
-                feedback.innerHTML = '⚠️ 모든 빈칸을 단어 블록으로 채워주세요.';
+                feedback.innerHTML = '모든 빈칸을 단어 블록으로 채워주세요.';
                 return;
             }
             if(correct) {
                 feedback.className = 'feedback-msg success';
-                feedback.innerHTML = '🎯 <strong>완벽합니다!</strong> 문맥이 올바르게 복원되었습니다.';
-                fireConfetti(widget);
+                feedback.innerHTML = '<strong>맞았습니다.</strong>';
             } else {
                 feedback.className = 'feedback-msg error';
-                feedback.innerHTML = '❌ 일부 단어의 위치가 틀렸습니다. 다시 고민해 보세요.';
+                feedback.innerHTML = '위치가 틀린 낱말이 있습니다. 다시 놓아 보세요.';
             }
         });
     });
@@ -176,16 +158,15 @@ document.addEventListener("DOMContentLoaded", () => {
             const target = input.dataset.target.split(',');
             if(val === '') {
                 feedback.className = 'feedback-msg error';
-                feedback.innerHTML = '⚠️ 정답을 입력해주세요.';
+                feedback.innerHTML = '정답을 입력해주세요.';
                 return;
             }
             if(target.some(t => val.includes(t.replace(/\s+/g, '').toLowerCase()))) {
                 feedback.className = 'feedback-msg success';
-                feedback.innerHTML = '🎯 <strong>정확합니다!</strong> 핵심 개념을 훌륭하게 인지하셨습니다.';
-                fireConfetti(widget);
+                feedback.innerHTML = '<strong>맞았습니다.</strong>';
             } else {
                 feedback.className = 'feedback-msg error';
-                feedback.innerHTML = '❌ 예상되는 핵심 개념어가 아닙니다. 본문의 흐름을 다시 확인해주세요.';
+                feedback.innerHTML = '본문에 나온 낱말이 아닙니다. 본문을 다시 확인해 보세요.';
             }
         });
     });

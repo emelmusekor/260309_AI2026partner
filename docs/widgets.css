@@ -1,138 +1,17 @@
-
-/* ------------------------------------------------------------- */
-/* Interactive Widget & Reflection CSS                           */
-/* Extracted & Refactored during Phase 5 Frontend Optimization   */
-/* ------------------------------------------------------------- */
-
-/* Modern Widget CSS */
-.interactive-widget {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    padding: 2.5rem;
-    margin: 3.5rem 0;
-    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
-}
-.widget-title {
-    margin-top: 0;
-    color: #0f172a;
-    font-size: 1.3rem;
-    font-weight: 700;
-    margin-bottom: 1rem;
-    border-bottom: 2px solid #f1f5f9;
-    padding-bottom: 0.8rem;
-}
-.mcq-option {
-    display: block;
-    padding: 1rem 1.5rem;
-    margin-bottom: 0.8rem;
-    border: 2px solid #e2e8f0;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.2s;
-    font-size: 1.05rem;
-    color: #334155;
-}
-.mcq-option:hover {
-    border-color: #cbd5e1;
-    background: #f8fafc;
-}
-.mcq-option.selected {
-    border-color: #3b82f6;
-    background: #eff6ff;
-    font-weight: 500;
-    color: #1e40af;
-}
-.submit-btn {
-    display: inline-block;
-    background: #0f172a;
-    color: #fff;
-    border: none;
-    padding: 0.8rem 1.8rem;
-    border-radius: 6px;
-    font-size: 1.05rem;
-    font-weight: 600;
-    cursor: pointer;
-    margin-top: 1rem;
-    transition: background 0.2s;
-}
-.submit-btn:hover { background: #334155; }
-.feedback-msg {
-    margin-top: 1.2rem;
-    padding: 1rem;
-    border-radius: 6px;
-    display: none;
-    font-size: 1.05rem;
-}
-.feedback-msg.success {
-    display: block;
-    background: #ecfdf5;
-    border: 1px solid #a7f3d0;
-    color: #065f46;
-}
-.feedback-msg.error {
-    display: block;
-    background: #fef2f2;
-    border: 1px solid #fecaca;
-    color: #991b1b;
-}
-
-/* Base Confetti Logic */
-.confetti {
-    position: absolute;
-    width: 10px;
-    height: 10px;
-    opacity: 0;
-    pointer-events: none;
-    animation: fall 1s ease-in forwards;
-}
-@keyframes fall {
-    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
-    100% { transform: translateY(100px) rotate(360deg); opacity: 0; }
-}
-.interactive-widget { position: relative; overflow: hidden; }
-
-/* Drag & Drop */
-.dnd-container {
-    display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem;
-}
-.draggable {
-    padding: 0.6rem 1.2rem;
-    background: #fff; border: 2px dashed #94a3b8; border-radius: 8px;
-    cursor: grab; font-weight: 600; color: #334155;
-}
-.draggable:active { cursor: grabbing; }
-.dropzone {
-    display: inline-block;
-    min-width: 80px; height: 32px;
-    background: #f1f5f9; border: 2px dashed #cbd5e1; border-radius: 4px;
-    vertical-align: bottom; margin: 0 0.4rem; padding: 0 0.8rem;
-    line-height:30px; text-align: center; color: transparent;
-    transition: all 0.2s;
-}
-.dropzone.dragover { background: #e2e8f0; border-color: #94a3b8; }
-.dropzone.filled {
-    background: #eff6ff; border: 2px solid #3b82f6; border-style: solid;
-    color: #1e40af; font-weight: 600;
-}
-
-/* Short Answer */
-.short-answer-input {
-    width: 100%; padding: 1rem 1.2rem;
-    font-size: 1.05rem; border: 2px solid #e2e8f0; border-radius: 8px;
-    outline: none; transition: border-color 0.2s;
-    font-family: inherit; margin-bottom: 0.5rem;
-}
-.short-answer-input:focus { border-color: #3b82f6; }
-
-
-/* --- Phase 5 Cycle 3 Accessibility (a11y) --- */
-.mcq-option:focus-visible, .submit-btn:focus-visible, .short-answer-input:focus-visible, .draggable:focus-visible, .reflection-submit:focus-visible {
-    outline: 3px solid #ef4444;
-    outline-offset: 2px;
-}
-.mcq-option[role="button"]:focus {
-    /* For standard focus fallbacks */
-    border-color: #3b82f6;
-    background: #f8fafc;
-}
+/* 본문 속 문제 */
+.interactive-widget{margin:2.4em 0;padding:16px 20px 22px;border:1px solid var(--ink);border-radius:4px;background:#fff;font-size:1.05rem;line-height:1.7}
+.article-content .widget-title{font-size:1.05rem;font-weight:800;color:var(--cloth);margin:0 0 .5em}
+.article-content .interactive-widget p{margin-bottom:.9em}
+.mcq-option{display:block;min-height:48px;padding:11px 14px;margin-bottom:8px;border:1px solid var(--rule);border-radius:4px;cursor:pointer;line-height:1.55}
+.mcq-option:hover{background:var(--tint)}
+.mcq-option.selected{border:2px solid var(--cloth);background:var(--tint);padding:10px 13px}
+.submit-btn{min-height:46px;margin-top:8px;padding:0 22px;border:0;border-radius:4px;background:var(--ink);color:#fff;font:600 1rem inherit;font-family:inherit;cursor:pointer}
+.article-content .feedback-msg{display:none;margin-top:14px;padding:12px 14px;border-radius:4px}
+.article-content .feedback-msg.success{display:block;background:#e6f2ea;color:#14532d}
+.article-content .feedback-msg.error{display:block;background:#faece9;color:#7f2419}
+.dnd-container{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:1em}
+.draggable{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:#fff;border:1px solid var(--ink);border-radius:4px;cursor:pointer;font-weight:600}
+.dropzone{display:inline-block;min-width:92px;min-height:44px;padding:0 12px;margin:3px 4px;line-height:40px;vertical-align:middle;text-align:center;color:transparent;background:var(--tint);border:1px dashed #6b7570;border-radius:4px}
+.dropzone.dragover{border-color:var(--cloth)}
+.dropzone.filled{color:var(--cloth);font-weight:700;border:2px solid var(--cloth)}
+.short-answer-input{display:block;width:100%;min-height:48px;padding:0 14px;border:1px solid #9aa29c;border-radius:4px;font:1rem inherit;font-family:inherit;margin-bottom:6px}
